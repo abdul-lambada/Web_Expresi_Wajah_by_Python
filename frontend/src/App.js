@@ -43,20 +43,57 @@ const Home = () => {
   // Start webcam
   const startWebcam = async () => {
     try {
+      // Check if mediaDevices is available
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        toast.error("Browser Anda tidak mendukung akses webcam");
+        return;
+      }
+
+      // Request camera access with flexible constraints
       const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: "user" },
+        video: { 
+          facingMode: "user",
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
         audio: false 
       });
       
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         streamRef.current = stream;
+        
+        // Wait for video to be ready
+        await new Promise((resolve) => {
+          videoRef.current.onloadedmetadata = () => {
+            videoRef.current.play();
+            resolve();
+          };
+        });
+        
         setIsWebcamActive(true);
-        toast.success("Webcam berhasil diaktifkan");
+        toast.success("Webcam berhasil diaktifkan!");
       }
     } catch (error) {
       console.error("Error accessing webcam:", error);
-      toast.error("Gagal mengakses webcam. Pastikan izin diberikan.");
+      
+      let errorMessage = "Gagal mengakses webcam. ";
+      
+      if (error.name === "NotAllowedError" || error.name === "PermissionDeniedError") {
+        errorMessage += "Izin ditolak. Silakan berikan izin akses kamera di browser Anda.";
+      } else if (error.name === "NotFoundError" || error.name === "DevicesNotFoundError") {
+        errorMessage += "Kamera tidak ditemukan. Pastikan kamera terhubung.";
+      } else if (error.name === "NotReadableError" || error.name === "TrackStartError") {
+        errorMessage += "Kamera sedang digunakan aplikasi lain. Tutup aplikasi lain dan coba lagi.";
+      } else if (error.name === "OverconstrainedError") {
+        errorMessage += "Spesifikasi kamera tidak sesuai. Coba lagi.";
+      } else if (error.name === "SecurityError") {
+        errorMessage += "Akses ditolak karena alasan keamanan. Pastikan Anda mengakses melalui HTTPS.";
+      } else {
+        errorMessage += error.message || "Error tidak diketahui.";
+      }
+      
+      toast.error(errorMessage, { duration: 5000 });
     }
   };
 
