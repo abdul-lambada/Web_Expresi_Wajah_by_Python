@@ -487,7 +487,7 @@ const Home = () => {
                   <CardTitle className="text-xl" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Cara Penggunaan</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ol className="space-y-2 text-gray-700" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <ol className="space-y-2 text-gray-700 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
                     <li className="flex items-start">
                       <span className="font-bold mr-2">1.</span>
                       <span>Pilih mode Webcam atau Unggah gambar</span>
@@ -505,6 +505,16 @@ const Home = () => {
                       <span>Lihat hasil deteksi dan riwayat analisis sebelumnya</span>
                     </li>
                   </ol>
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 text-sm">
+                    <p className="font-semibold text-yellow-800 mb-1">💡 Troubleshooting Webcam:</p>
+                    <ul className="text-yellow-700 space-y-1 text-xs">
+                      <li>• Pastikan browser meminta izin akses kamera</li>
+                      <li>• Klik ikon kamera di address bar untuk mengatur izin</li>
+                      <li>• Pastikan kamera tidak sedang digunakan aplikasi lain</li>
+                      <li>• Coba refresh halaman jika gagal</li>
+                      <li>• Gunakan mode Upload jika webcam bermasalah</li>
+                    </ul>
+                  </div>
                 </CardContent>
               </Card>
             )}
